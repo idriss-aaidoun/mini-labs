@@ -10,13 +10,15 @@ This repository follows my coursework: implementing core algorithms, training mo
 | --- | --- | --- |
 | Machine learning fundamentals | [`bases/`](./bases/) | Linear regression with the normal equation and gradient descent, Titanic classification, and a CIFAR-10 CNN |
 | Bayesian networks | [`bayesian-networks/`](./bayesian-networks/) | Graph construction, conditional probability distributions, parameter estimation, and exact inference with pgmpy |
-| Deep learning | [`deep_learning/`](./deep_learning/) | Neural networks in NumPy, fully connected networks and CNNs in PyTorch, and ResNet image classification and transfer learning with Hugging Face |
-| Agentic AI | [`agentic/`](./agentic/) | Local LLMs with Ollama and LangChain, structured outputs, tool calling, ReAct loops, and PDF retrieval with ChromaDB |
+| Deep learning | [`deep_learning/`](./deep_learning/) | Neural networks in NumPy and PyTorch, ResNet transfer learning with Hugging Face, and [face detection](./deep_learning/face_detection%20%284%29.ipynb) |
+| Agentic AI | [`agentic/`](./agentic/) | Local LLMs with Ollama and LangChain, ReAct agents, retrieval-augmented generation, CrewAI, and LangGraph |
+| Time-series analysis | [`Advanced Statistics and Probability/`](./Advanced%20Statistics%20and%20Probability/) | Exploratory analysis, trend and seasonality, differencing, and exponential smoothing |
 | Decision analysis and uncertainty | [`decision_analysisç/`](./decision_analysis%C3%A7/) | Reliability diagrams, expected calibration error (ECE), temperature scaling, and conformal prediction |
 | Optimization and metaheuristics | [`math for machine learning/`](./math%20for%20machine%20learning/) | Traveling Salesman Problem (TSP), nearest-neighbor construction, local search, and iterated search; two solver implementations and an instance generator |
+| Vehicle routing | [Route optimization guide (PDF)](./combinatorial_optimisation_project/Guide_optimisation_tournees.pdf) | French-language guide to truck-and-trailer routing, local search, metaheuristics, and evaluating solutions |
 | Additional course resources | [`agentic/advenced machine learning/`](./agentic/advenced%20machine%20learning/) | Lecture PDFs, an ensemble-learning assignment, and another copy of the Bayesian-network labs with occupancy data |
 
-A Titanic notebook is also available at the repository root, alongside the version in `bases/`. The local `Advanced Statistics and Probability/` folder is currently empty and has no tracked course material. Folder names above match the current repository, including spaces and spelling.
+A Titanic notebook is also available at the repository root, alongside the version in `bases/`.
 
 ## Suggested starting points
 
@@ -24,6 +26,7 @@ A Titanic notebook is also available at the repository root, alongside the versi
 - **Explore probabilistic reasoning:** start with [the sprinkler notebook](./bayesian-networks/01_sprinkler_pgmpy.ipynb), then the occupancy practical. The [Bayesian-network guide](./bayesian-networks/README.md) explains the main concepts.
 - **Build an LLM agent:** work through [TD1 — Working with LLMs](./agentic/TD1_Working_with_LLMs.ipynb), followed by [TP1 — ReAct Agent](./agentic/TP1_ReAct_Agent.ipynb), then [TP2 — RAG Part 1](./agentic/TP2_RAG_Part1.ipynb) to build a searchable PDF knowledge base.
 - **Study model uncertainty:** explore [the decision-analysis notebook](./decision_analysis%C3%A7/TP_decision_analysis.ipynb).
+- **Work through time-series methods:** start with [the warm-up notebook](./Advanced%20Statistics%20and%20Probability/1_WarmUp.ipynb), then explore [trend and seasonality](./Advanced%20Statistics%20and%20Probability/Notebook2_Trend-Seasonal_Complete.ipynb), [differencing](./Advanced%20Statistics%20and%20Probability/Notebook3_Differencing.ipynb), and [exponential smoothing](./Advanced%20Statistics%20and%20Probability/Notebook4_Exponential-smoothing.ipynb). The folder also includes the [lecture notes](./Advanced%20Statistics%20and%20Probability/TimesSeries.pdf).
 - **Explore optimization code:** inspect [the TSP solver](./math%20for%20machine%20learning/tsp.py).
 
 ## Agentic AI learning path
@@ -33,8 +36,9 @@ A Titanic notebook is also available at the repository root, alongside the versi
 | [TD1 — Working with LLMs](./agentic/TD1_Working_with_LLMs.ipynb) | Local model fundamentals | Invoke, stream and batch calls; prompts and messages; Pydantic structured outputs; tool dispatch; a mini ReAct loop |
 | [TP1 — ReAct Agent](./agentic/TP1_ReAct_Agent.ipynb) | Agents from scratch | Trace and implement the reasoning/tool loop, combine tools, and design and evaluate a domain agent |
 | [TP2 — RAG Part 1](./agentic/TP2_RAG_Part1.ipynb) | Document retrieval | Load a PDF, compare recursive and semantic chunking, embed text with Ollama, persist and reload Chroma collections, compare retrieval, filter metadata, and visualize embeddings |
-
-TP2 currently implements the document-to-retriever stage. Its closing notes describe answer generation and RAGAS evaluation as future Part 2 work; no Part 2 notebook is included.
+| [TP2 — RAG Part 2 correction](./agentic/TP2_RAG_Part2_CORRECTION.ipynb) | RAG follow-up | Worked correction for the second retrieval-augmented generation practical |
+| [TP3 — Agentic patterns with CrewAI](./agentic/TP3_Agentic_Patterns_CrewAI.ipynb) | Agent orchestration | Explore agentic patterns with CrewAI |
+| [TP4 — LangGraph, HITL, and MCP](./agentic/TP4_LangGraph_HITL_MCP.ipynb) | Graph-based agents | Explore human-in-the-loop workflows and Model Context Protocol integration |
 
 ## Getting started
 
@@ -74,7 +78,7 @@ Typical libraries vary by subject: NumPy, pandas, Matplotlib, scikit-learn, pgmp
 
 ### Run the local LLM labs
 
-The agentic notebooks use **Ollama** with **`qwen2.5:3b`**. Install Ollama, then download the model:
+TD1 and TP1 use **Ollama** with **`qwen2.5:3b`**. Install Ollama, then download the model:
 
 ```bash
 ollama pull qwen2.5:3b
@@ -112,6 +116,7 @@ The arguments are the input instance, output file, and CPU-time budget in second
 
 - Open notebooks from their own directory when they use relative file paths, and check dataset paths before running all cells.
 - Occupancy CSV files are stored under [the nested Bayesian-network data folder](./agentic/advenced%20machine%20learning/bayesian-networks/data/). Adjust paths if running the copy of the lab in the root-level `bayesian-networks/` folder.
+- The time-series labs include [chickenpox data](./Advanced%20Statistics%20and%20Probability/chickenpox.txt) and [shampoo sales data](./Advanced%20Statistics%20and%20Probability/data/shampoo_sales.csv).
 - MNIST files are included under `deep_learning/data/MNIST/`; other datasets may need to be downloaded as directed by each notebook.
 - `Pb2.txt` through `Pb5.txt` in the optimization folder are currently empty placeholders. Use a populated instance such as `test100.txt` for the TSP example.
 - Training results and timings depend on random seeds, hardware, package versions, and the state of the notebook kernel.
